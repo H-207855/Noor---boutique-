@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ur-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Noor Boutique – Kapray</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=Hind:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F7F2F8;--ink:#24122E;--muted:#6A5575;--accent:#B3145A;--line:#D9CBDF;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1D0F26;--ink:#F6ECF8;--muted:#BBA4C6;--accent:#FF7FAF;--line:#432851;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1D0F26;--ink:#F6ECF8;--muted:#BBA4C6;--accent:#FF7FAF;--line:#432851;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Hind,system-ui,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.hero{padding:56px 0 32px}
+h1{font:500 clamp(48px,13vw,96px)/.95 "Bodoni Moda",Georgia,serif;margin:0 0 16px}
+h1 em{color:var(--accent)}
+.hero p{margin:0 0 20px;color:var(--muted);max-width:36ch}
+.cta{display:inline-block;background:var(--accent);color:var(--bg);text-decoration:none;font-weight:600;padding:12px 22px;border-radius:4px}
+.cta:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-block:1px solid var(--line)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:12px}
+button{font:500 15px Hind,system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:4px;padding:7px 16px;white-space:nowrap;cursor:pointer}
+button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:28px 20px;padding:32px 0 48px}
+.sw{aspect-ratio:4/5;display:flex;align-items:flex-end;padding:14px;font:italic 500 26px/1 "Bodoni Moda",Georgia,serif;color:#24122E}
+.p h3{margin:10px 0 0;font-size:17px;font-weight:600}
+.p .d{margin:0;color:var(--muted);font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.price{font-weight:600}
+.p a{color:var(--accent);font-weight:600;font-size:14px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:15px}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap hero">
+<h1>Noor<br><em>Boutique</em></h1>
+<p>Lawn, kurtay, khussay aur shawls. Har mausam ke liye naye design, har hafte.</p>
+<a class="cta" href="#shop">Collection dekhein</a>
+</div>
+<nav><div class="wrap" id="tabs"></div></nav>
+<div class="wrap grid" id="shop"></div>
+<footer><div class="wrap">
+<b>Noor Boutique</b>, Shop 12, Main Bazaar. Roz 11 se 9 baje.<br>
+Order ke liye WhatsApp: 0300 1234567. Poore Pakistan mein delivery.
+</div></footer>
+<script>
+var NUM="923001234567";
+var C=["Sab","Ladies","Mens","Bachay","Accessories"];
+var P=[
+["Lawn 3-Piece","Ladies","Printed lawn, chiffon dupatta",4200,"#F3B6CF"],
+["Embroidered Kurta","Ladies","Cotton, haath ki kadhai",3100,"#C9B6F3"],
+["Abaya","Ladies","Nida fabric, saada kaam",5500,"#B8D8E8"],
+["Shalwar Kameez","Mens","Wash & wear, 4 rang",3600,"#BFD8B8"],
+["Waistcoat","Mens","Shaadi aur eid ke liye",4800,"#F3D9A4"],
+["Kids Frock","Bachay","Cotton, 2 se 8 saal",1900,"#F6C3B0"],
+["Khussa","Accessories","Haath se bana, nok wala",2400,"#E8B8D8"],
+["Pashmina Shawl","Accessories","Narm, sardiyon ke liye",3800,"#D0C8E8"]
+];
+var tabs=document.getElementById("tabs"),shop=document.getElementById("shop");
+function show(c){
+[].forEach.call(tabs.children,function(b){b.setAttribute("aria-pressed",String(b.textContent===c))});
+shop.innerHTML="";
+P.forEach(function(x){
+if(c!=="Sab"&&x[1]!==c)return;
+var d=document.createElement("div");d.className="p";
+var s=document.createElement("div");s.className="sw";s.style.background=x[4];s.textContent=x[1];
+var h=document.createElement("h3");h.textContent=x[0];
+var e=document.createElement("p");e.className="d";e.textContent=x[2];
+var r=document.createElement("div");r.className="row";
+var pr=document.createElement("span");pr.className="price";pr.textContent="Rs. "+x[3];
+var a=document.createElement("a");a.textContent="WhatsApp par order";
+a.href="https://wa.me/"+NUM+"?text="+encodeURIComponent("Assalam o Alaikum, mujhe "+x[0]+" chahiye.");
+r.appendChild(pr);r.appendChild(a);
+d.appendChild(s);d.appendChild(h);d.appendChild(e);d.appendChild(r);shop.appendChild(d)})}
+C.forEach(function(c){var b=document.createElement("button");b.textContent=c;b.onclick=function(){show(c)};tabs.appendChild(b)});
+show("Sab");
+</script>
+</body>
+</html>
